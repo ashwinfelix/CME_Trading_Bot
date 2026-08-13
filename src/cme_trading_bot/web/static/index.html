@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CME Trading Bot</title>
+  <meta name="description" content="Analysis-only signal advisor for CME futures." />
+
+  <meta name="theme-color" content="#1c1c20" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CME Bot" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="avatar" id="avatar">&hellip;</div>
+      <div>
+        <h1 id="title">CME Trading Bot</h1>
+        <div class="status" id="status">Loading&hellip;</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <select id="symbol"></select>
+      <input id="balance" type="number" inputmode="decimal" step="500" min="0" value="25000" aria-label="Account balance" />
+      <input id="riskPct" type="number" inputmode="decimal" step="0.25" min="0.1" max="10" value="1" aria-label="Risk % per trade" />
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <div id="content">
+      <div class="skeleton">Fetching live data&hellip;</div>
+    </div>
+
+    <p class="disclaimer">
+      Analysis only - approximate margins, delayed free data, not a broker connection.
+      Verify prices/margin in your CQG simulator before placing any trade.
+    </p>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cme-trading-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: REFRESH_INTERVAL_SECONDS
+        value: "45"
+      - key: NEWSAPI_KEY
+        sync: false

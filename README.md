@@ -9,6 +9,9 @@ without opening the panel.
 **This tool is analysis-only.** It never logs into CME/CQG and never places trades - you stay in
 full control and execute everything yourself in the simulator. See [Important limitations](#important-limitations) below.
 
+There's also a [mobile web app version](#mobile-web-app-iphone--android) of the same engine you
+can open from your phone (installable to your iPhone home screen like a real app).
+
 ## Why it doesn't log into the simulator
 
 The Futures Challenge simulator is actually a third-party professional trading platform (CQG),
@@ -51,7 +54,7 @@ trading. Your CME login is never used or stored by this app.
 Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```powershell
-uv sync
+uv sync --extra desktop
 uv run cme-trading-bot
 ```
 
@@ -87,6 +90,49 @@ the .exe with no runtime extraction step).
 **To move or share it, copy the whole `CME-Trading-Bot` folder together** (the .exe depends on the
 `_internal` folder next to it) - not just the .exe file by itself.
 
+## Mobile web app (iPhone / Android)
+
+The desktop widget is Windows/Qt-only, so there's also a small **web version** of the same
+analysis engine (same `strategies.py` / `risk.py` / `market_data.py` / `news.py` - just served as
+JSON over HTTP + a mobile page, instead of a Qt widget) that you can open from Safari on your
+iPhone and add to your home screen so it behaves like a real app (its own icon, no browser
+chrome, "CME Bot" as the name).
+
+### Run it locally
+
+```powershell
+uv sync --extra web
+uv run cme-trading-bot-web
+```
+
+This starts a server on `http://0.0.0.0:8000`. On your iPhone (same WiFi as your PC), open
+`http://<your-pc's-local-IP>:8000` in Safari (find your PC's IP with `ipconfig` on Windows -
+look for "IPv4 Address"). This only works while your PC is on and both devices share a network.
+
+### Host it online (so it works anywhere, not just at home)
+
+To reach it from your iPhone over cellular/anywhere, deploy it to a free host. This repo includes
+a `Dockerfile` and `render.yaml` for [Render](https://render.com) (has a free web service tier):
+
+1. Push this repo to GitHub (if it isn't already).
+2. Sign in at [render.com](https://render.com) → **New** → **Blueprint** → connect this repo.
+   Render will detect `render.yaml` and set everything up automatically.
+3. Once deployed, Render gives you a URL like `https://cme-trading-bot.onrender.com`.
+4. Optional: set the `NEWSAPI_KEY` env var in the Render dashboard if you want broader news
+   coverage (leave blank to use the free Yahoo RSS fallback, no key needed).
+
+Note: on Render's *free* tier the service spins down after 15 minutes idle and takes ~30-60s to
+wake back up on the next visit - fine for a personal tool, just expect a short first load.
+Any other Docker-friendly host (Fly.io, Railway, etc.) works the same way with the included
+`Dockerfile`.
+
+### Add it to your iPhone home screen
+
+1. Open the site's URL in **Safari** (must be Safari, not Chrome, for this to work on iOS).
+2. Tap the **Share** icon (square with an arrow) → **Add to Home Screen** → **Add**.
+3. It now opens full-screen from your home screen like a native app, with its own icon, and
+   auto-refreshes on the same timer as the desktop widget (default 45s).
+
 ## Project layout
 
 ```
@@ -100,4 +146,6 @@ src/cme_trading_bot/
   gui/widget.py     the floating avatar + chat bubble
   gui/worker.py     data engine (fetch + strategies + risk, driven by a QTimer)
   app.py            wires everything together and starts the Qt event loop
+  web/api.py        FastAPI backend for the mobile web app (same engine, JSON over HTTP)
+  web/static/       the mobile page (PWA: manifest, service worker, icons)
 ```
